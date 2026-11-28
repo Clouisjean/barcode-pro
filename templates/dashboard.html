@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Barcode & QR Platform</title>
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛒 BarcodePro</div>
+        <div style="font-size: 0.85rem; opacity: 0.9;">Inventory & Code Studio</div>
+    </nav>
+
+    <div class="container">
+        <!-- Registro / Edición -->
+        <div class="card" id="formCard">
+            <div class="card-header"><span id="formTitle">📦 Product Registration</span></div>
+            <form id="barcodeForm" class="form-grid">
+                <input type="hidden" id="edit_id" value="">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="product_name" placeholder="e.g. Gaming Monitor" required>
+                </div>
+                <div class="form-group">
+                    <label>SKU</label>
+                    <input type="text" id="sku" placeholder="e.g. GM-004" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Office">Office</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (USD)</label>
+                    <input type="number" step="0.01" id="price" placeholder="199.99" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn-generate">|||||| Generate & Save Product</button>
+                    <button type="button" id="cancelEditBtn" class="btn-cancel-edit" onclick="cancelEdit()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tarjetas recientes -->
+        <div class="recent-barcodes" id="recentCards"></div>
+
+        <!-- Vista Previa -->
+        <div class="card">
+            <div class="card-header">
+                <span>🔍 Code Preview</span>
+                <div class="type-toggle">
+                    <button class="toggle-btn active" id="btnBarcode" onclick="setCodeType('barcode')">|||||| Barcode</button>
+                    <button class="toggle-btn" id="btnQR" onclick="setCodeType('qr')">📱 QR Code</button>
+                </div>
+            </div>
+            <div class="preview-box" id="printableArea">
+                <img id="previewImg" src="" alt="Code">
+                <div class="preview-sku" id="previewSku">---</div>
+                <div class="preview-details" id="previewDetails">Select or generate a product</div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-action btn-download" onclick="downloadBarcode()">⬇ Download</button>
+                <button class="btn-action btn-print" onclick="window.print()">🖨 Print</button>
+                <button class="btn-action btn-clear" onclick="clearPreview()">🗑 Clear</button>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats-row">
+            <div class="stat-card stat-blue">
+                <span class="stat-title">Total Products</span>
+                <span class="stat-value" id="statTotal">0</span>
+            </div>
+            <div class="stat-card stat-green">
+                <span class="stat-title">Generated Codes</span>
+                <span class="stat-value" id="statGenerated">0</span>
+            </div>
+            <div class="stat-card stat-orange">
+                <span class="stat-title">Active Format</span>
+                <span class="stat-value" id="statFormat" style="font-size: 1.2rem;">Code 128</span>
+            </div>
+        </div>
+
+        <!-- Tabla de Inventario -->
+        <div class="card">
+            <div class="card-header">
+                <span>📋 Inventory</span>
+                <div class="inventory-controls">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔎 Search name, SKU..." onkeyup="filterInventory()">
+                    <a href="/export-csv" class="btn-export">📥 Export CSV</a>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
